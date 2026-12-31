@@ -500,6 +500,10 @@ def convert_command(args):
     else:
         output_path = input_path.with_suffix('.html')
     
+    if output_path.exists() and input_path.samefile(output_path):
+        print("Error: The HTML output would overwrite the input file.")
+        return 1
+
     write_html_file(output_path, html)
     
     if args.open:
